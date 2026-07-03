@@ -42,11 +42,11 @@ esphome:
   name_add_mac_suffix: true
 
 uart:
-  tx_pin: GPIO17
-  rx_pin: GPIO18
+  tx_pin: GPIO04
+  rx_pin: GPIO36
 
 modbus:
-  flow_control_pin: GPIO21
+  flow_control_pin: GPIO32
 
 logger:
   level: WARN # VERBOSE / DEBUG / INFO / WARN

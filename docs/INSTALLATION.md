@@ -13,8 +13,8 @@ Connect your ESP32-DevKit V1 to the inverter's Modbus port:
 
 ```
 ESP32          RS485 Converter    Inverter
-GPIO17 (TX) -> DI/A+           -> A+ (Modbus)
-GPIO16 (RX) -> RO/B-           -> B- (Modbus)
+GPIO04 (TX) -> DI/A+           -> A+ (Modbus)
+GPIO34 (RX) -> RO/B-           -> B- (Modbus)
 3.3V        -> VCC             
 GND         -> GND             -> GND (Modbus)
 ```

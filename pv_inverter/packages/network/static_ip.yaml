@@ -1,0 +1,6 @@
+manual_ip:
+    static_ip: ${ip_address}
+    gateway: ${ip_gateway}
+    subnet: ${ip_subnet}
+    dns1: ${ip_dns1}
+    dns2: ${ip_dns2}

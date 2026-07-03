@@ -1,0 +1,5 @@
+
+substitutions:
+    ip_subnet: 255.255.255.0
+    ip_dns1: ${ip_gateway}
+    ip_dns2: 0.0.0.0

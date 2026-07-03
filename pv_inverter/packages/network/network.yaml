@@ -1,0 +1,7 @@
+substitutions:
+    network: "wifi" #"wifi", "ethernet"
+    ip_mode: dhcp # dhcp or static
+    
+packages:
+    network: !include ${network}.yaml
+
