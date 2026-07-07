@@ -1,0 +1,9 @@
+substitutions:
+    inverter_power: ${inverter_model.split('-')[1].replace('K', '') }
+    inverter_type: ${inverter_model.split('-')[2][4]|lower}
+    inverter_phase: ${inverter_model.split('-')[2][6]}
+    inverter_max_amp: ${(inverter_power*20)-(20 if inverter_power <= 16 else
+                                             30 if inverter_power == 18 else 50)}
+
+packages:
+    inverter: !include pv_inverter/deye_hybrid_${inverter_phase}p_${inverter_type}v.yaml

@@ -368,6 +368,98 @@ sensor:
       - multiply: 0.01
     value_type: S_WORD
     icon: "mdi:transmission-tower"
+    
+  - platform: template
+    name: "Grid Max Voltage Phase Number"
+    id: grid_max_voltage_phase
+    icon: "mdi:numeric"
+    accuracy_decimals: 0
+    lambda: |-
+      float l1 = id(grid_voltage_l1).state;
+      float l2 = id(grid_voltage_l2).state;
+      float l3 = id(grid_voltage_l3).state;
+      
+      if (isnan(l1) || isnan(l2) || isnan(l3)) {
+        return {};
+      }
+      
+      float max_val = std::max({l1, l2, l3});
+      
+      if (l1 == max_val) return 1.0;
+      if (l2 == max_val) return 2.0;
+      return 3.0;
+      
+    on_value:
+      then:
+        - component.update: grid_max_voltage
+
+  - platform: template
+    name: "Grid Max Voltage"
+    id: grid_max_voltage
+    unit_of_measurement: "V"
+    device_class: voltage
+    accuracy_decimals: 1
+    icon: "mdi:lightning-bolt"
+    update_interval: never
+    lambda: |-
+      int phase = (int)id(grid_max_voltage_phase).state;
+      
+      switch (phase) {
+        case 1:
+          return id(grid_voltage_l1).state;
+        case 2:
+          return id(grid_voltage_l2).state;
+        case 3:
+          return id(grid_voltage_l3).state;
+        default:
+          return {};
+      }
+
+  - platform: template
+    name: "Grid Min Voltage Phase Number"
+    id: grid_min_voltage_phase
+    icon: "mdi:numeric"
+    accuracy_decimals: 0
+    lambda: |-
+      float l1 = id(grid_voltage_l1).state;
+      float l2 = id(grid_voltage_l2).state;
+      float l3 = id(grid_voltage_l3).state;
+      
+      if (isnan(l1) || isnan(l2) || isnan(l3)) {
+        return {};
+      }
+      
+      float min_val = std::min({l1, l2, l3});
+      
+      if (l1 == min_val) return 1.0; 
+      if (l2 == min_val) return 2.0; 
+      return 3.0;
+      
+    on_value:
+      then:
+        - component.update: grid_min_voltage
+
+  - platform: template
+    name: "Grid Min Voltage"
+    id: grid_min_voltage
+    unit_of_measurement: "V"
+    device_class: voltage
+    accuracy_decimals: 1
+    icon: "mdi:lightning-bolt-outline"
+    update_interval: never
+    lambda: |-
+      int phase = (int)id(grid_min_voltage_phase).state;
+      
+      switch (phase) {
+        case 1:
+          return id(grid_voltage_l1).state;
+        case 2:
+          return id(grid_voltage_l2).state;
+        case 3:
+          return id(grid_voltage_l3).state;
+        default:
+          return {};
+      }
 
 binary_sensor:
   - platform: modbus_controller

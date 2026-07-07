@@ -1,0 +1,13 @@
+substitutions:
+    _validate_model: ${inverter_model.startswith('SUN-') 
+                        and inverter_model.split('-')[1][0:2].isdigit()
+                        and inverter_model.split('-')[1].endswith('K')
+                        and len(inverter_model.split('-')[2]) == 7
+                        and inverter_model.split('-')[2].startswith('SG')
+                        and inverter_model.split('-')[2][2:4].isdigit()
+                        and (inverter_model.split('-')[2][4] == "L" or inverter_model.split('-')[2][4] == "H")
+                        and inverter_model.split('-')[2][6].isdigit()}
+    
+
+packages:
+    validation: !include ${ "deye.yaml" if _validate_model else "inverter_model( ${inverter_model} ) is invalid it should be formatted like SUN-XXK-SG0XXPX"}
