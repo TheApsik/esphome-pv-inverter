@@ -143,6 +143,7 @@ select:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Operation Mode"
     id: battery_operation_mode
     address: 213
@@ -156,7 +157,7 @@ select:
 
   - platform: modbus_controller
     use_write_multiple: true
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: "Battery BMS Type"
     address: 325
     value_type: U_WORD
@@ -177,7 +178,7 @@ select:
 
   - platform: modbus_controller
     use_write_multiple: true
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: "Battery Type"
     id: battery_type
     address: 200
@@ -192,6 +193,7 @@ switch:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Wake Up"
     register_type: holding
     address: 214
@@ -202,6 +204,7 @@ switch:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Generator Charging"
     register_type: holding
     address: 231
@@ -212,6 +215,7 @@ switch:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Grid Charging"
     register_type: holding
     address: 232
@@ -223,6 +227,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Generator Charging Start Voltage"
     address: 225
     unit_of_measurement: "V"
@@ -239,6 +244,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Generator Charging Start SOC"
     address: 226
     unit_of_measurement: "%"
@@ -253,6 +259,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Generator Charging Current"
     address: 227
     unit_of_measurement: "A"
@@ -268,6 +275,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Grid Charging Start Voltage"
     address: 228
     unit_of_measurement: "V"
@@ -284,6 +292,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Grid Charging Start SOC"
     address: 229
     unit_of_measurement: "%"
@@ -298,6 +307,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Equalization Cycle"
     address: 207
     unit_of_measurement: "d"
@@ -313,6 +323,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Equalization Time"
     address: 208
     unit_of_measurement: "h"
@@ -329,6 +340,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Temperature Compensation"
     address: 209
     unit_of_measurement: "mV/°C"
@@ -343,6 +355,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Resistance"
     address: 215
     unit_of_measurement: "mΩ"
@@ -357,6 +370,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Charging Efficiency"
     address: 216
     unit_of_measurement: "%"
@@ -372,6 +386,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Shutdown SOC"
     address: 217
     unit_of_measurement: "%"
@@ -386,6 +401,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Restart SOC"
     address: 218
     unit_of_measurement: "%"
@@ -400,6 +416,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Low SOC"
     address: 219
     unit_of_measurement: "%"
@@ -414,6 +431,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Shutdown Voltage"
     address: 220
     unit_of_measurement: "V"
@@ -430,6 +448,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Restart Voltage"
     address: 221
     unit_of_measurement: "V"
@@ -446,6 +465,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Low Voltage"
     address: 222
     unit_of_measurement: "V"
@@ -462,6 +482,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Equalization Voltage"
     address: 201
     unit_of_measurement: "V"
@@ -478,6 +499,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Absorption Voltage"
     address: 202
     unit_of_measurement: "V"
@@ -494,6 +516,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Float Voltage"
     address: 203
     unit_of_measurement: "V"
@@ -509,7 +532,7 @@ number:
 
   - platform: modbus_controller
     use_write_multiple: true
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: "Battery Capacity"
     address: 204
     unit_of_measurement: "Ah"
@@ -524,6 +547,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Battery Empty Voltage"
     address: 205
     unit_of_measurement: "V"
@@ -540,6 +564,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     id: maximum_battery_charge_current
     name: "Maximum Battery Charge Current"
     address: 210
@@ -553,6 +578,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     id: maximum_battery_discharge_current
     name: "Maximum Battery Discharge Current"
     address: 211
@@ -566,6 +592,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Maximum Battery Grid Charge Current"
     address: 230
     unit_of_measurement: A

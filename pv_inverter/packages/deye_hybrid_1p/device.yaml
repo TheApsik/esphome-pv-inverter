@@ -13,7 +13,7 @@
 # limitations under the License.
 sensor:
   - platform: modbus_controller
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: "Device Modbus Address"
     register_type: holding
     address: 1
@@ -24,7 +24,7 @@ sensor:
     entity_category: diagnostic
 
   - platform: modbus_controller
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: Device Rated Power
     id: device_rated_power_raw
     register_type: holding
@@ -39,7 +39,7 @@ sensor:
     icon: mdi:flash
 
   - platform: modbus_controller
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: Device MPPTs
     register_type: holding
     address: 18
@@ -60,7 +60,7 @@ sensor:
           return (float)mppts;
 
   - platform: modbus_controller
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: Device Phases
     register_type: holding
     address: 18
@@ -94,6 +94,7 @@ switch:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: Power Switch
     id: switch_power
     register_type: holding
@@ -112,7 +113,7 @@ text_sensor:
     name: Running Status
     icon: mdi:play-circle
     lambda: |-
-      uint16_t value = modbus_controller::word_from_hex_str(x, 0);
+      uint16_t value = modbus::helpers::word_from_hex_str(x, 0);
       switch (value) {
         case 0: return std::string("standby");
         case 1: return std::string("selfcheck");
@@ -124,7 +125,7 @@ text_sensor:
       return x;
 
   - platform: modbus_controller
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: Device Type
     register_type: holding
     address: 0
@@ -133,7 +134,7 @@ text_sensor:
     icon: mdi:chip
     entity_category: diagnostic
     lambda: |-
-      uint16_t value = modbus_controller::word_from_hex_str(x, 0);
+      uint16_t value = modbus::helpers::word_from_hex_str(x, 0);
       switch (value) {
         case 0x0000: return std::string("Unknown");
         case 0x0002:
@@ -153,7 +154,7 @@ text_sensor:
       }
 
   - platform: modbus_controller
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: Device Serial Number
     register_type: holding
     address: 3
@@ -239,6 +240,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Self Check Time"
     id: self_check_time
     register_type: holding
@@ -254,7 +256,7 @@ number:
 select:
   - platform: modbus_controller
     use_write_multiple: true
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: "Meter"
     address: 326
     value_type: U_WORD

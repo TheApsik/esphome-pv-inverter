@@ -105,6 +105,7 @@ select:
       "Generator Input": 0
       "SmartLoad Output": 1
       "Micro Inverter Input": 2
+    skip_updates: ${skip_updates_config}
 
 switch:
   - platform: modbus_controller
@@ -117,6 +118,7 @@ switch:
     bitmask: 1
     entity_category: config
     icon: mdi:toggle-switch
+    skip_updates: ${skip_updates_config}
 
 number:
   - platform: modbus_controller
@@ -134,6 +136,7 @@ number:
     entity_category: config
     mode: box
     icon: "mdi:lightning-bolt-circle"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -148,6 +151,7 @@ number:
     entity_category: config
     mode: box
     icon: "mdi:lightning-bolt-circle"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -164,6 +168,7 @@ number:
     entity_category: config
     mode: box
     icon: "mdi:lightning-bolt-circle"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -178,6 +183,7 @@ number:
     entity_category: config
     mode: box
     icon: "mdi:lightning-bolt-circle"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -195,6 +201,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:generator-stationary"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -212,6 +219,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:generator-stationary"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -229,3 +237,4 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:solar-power"
+    skip_updates: ${skip_updates_config}

@@ -87,6 +87,10 @@ sensor:
       - multiply: 0.1
     value_type: U_WORD
     icon: "mdi:sine-wave"
+    on_value:
+      then:
+        - component.update: grid_min_voltage_phase
+        - component.update: grid_max_voltage_phase
 
   - platform: modbus_controller
     modbus_controller_id: ${modbus_controller_id}
@@ -101,6 +105,10 @@ sensor:
       - multiply: 0.1
     value_type: U_WORD
     icon: "mdi:sine-wave"
+    on_value:
+      then:
+        - component.update: grid_min_voltage_phase
+        - component.update: grid_max_voltage_phase
 
   - platform: modbus_controller
     modbus_controller_id: ${modbus_controller_id}
@@ -115,6 +123,10 @@ sensor:
       - multiply: 0.1
     value_type: U_WORD
     icon: "mdi:sine-wave"
+    on_value:
+      then:
+        - component.update: grid_min_voltage_phase
+        - component.update: grid_max_voltage_phase
 
   - platform: modbus_controller
     modbus_controller_id: ${modbus_controller_id}
@@ -370,10 +382,11 @@ sensor:
     icon: "mdi:transmission-tower"
     
   - platform: template
-    name: "Grid Max Voltage Phase Number"
+    name: "Grid Max Voltage Phase"
     id: grid_max_voltage_phase
     icon: "mdi:numeric"
     accuracy_decimals: 0
+    update_interval: never
     lambda: |-
       float l1 = id(grid_voltage_l1).state;
       float l2 = id(grid_voltage_l2).state;
@@ -398,6 +411,7 @@ sensor:
     id: grid_max_voltage
     unit_of_measurement: "V"
     device_class: voltage
+    state_class: measurement
     accuracy_decimals: 1
     icon: "mdi:lightning-bolt"
     update_interval: never
@@ -416,10 +430,11 @@ sensor:
       }
 
   - platform: template
-    name: "Grid Min Voltage Phase Number"
+    name: "Grid Min Voltage Phase"
     id: grid_min_voltage_phase
     icon: "mdi:numeric"
     accuracy_decimals: 0
+    update_interval: never
     lambda: |-
       float l1 = id(grid_voltage_l1).state;
       float l2 = id(grid_voltage_l2).state;
@@ -444,6 +459,7 @@ sensor:
     id: grid_min_voltage
     unit_of_measurement: "V"
     device_class: voltage
+    state_class: measurement
     accuracy_decimals: 1
     icon: "mdi:lightning-bolt-outline"
     update_interval: never
@@ -511,6 +527,7 @@ select:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Grid Frequency"
     address: 183
     value_type: U_WORD
@@ -523,6 +540,7 @@ select:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "AC Couple"
     address: 234
     value_type: U_WORD
@@ -540,7 +558,7 @@ select:
 
   - platform: modbus_controller
     use_write_multiple: true
-    modbus_controller_id: ${modbus_controller_id}
+    modbus_controller_id: ${modbus_controller_id}_static
     name: "Grid Voltage"
     address: 138
     value_type: U_WORD
@@ -557,6 +575,7 @@ select:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Charging Signal"
     address: 140
     value_type: U_WORD
@@ -572,6 +591,7 @@ switch:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Force Off Grid"
     id: switch_off_grid
     register_type: holding
@@ -579,9 +599,11 @@ switch:
     bitmask: 1
     entity_category: config
     icon: "mdi:transmission-tower-off"
+
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Generator Grid Side"
     register_type: holding
     address: 189
@@ -609,6 +631,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Asymmetric Phase Feeding Raw"
     id: asymmetric_phase_feeding_raw
     register_type: holding

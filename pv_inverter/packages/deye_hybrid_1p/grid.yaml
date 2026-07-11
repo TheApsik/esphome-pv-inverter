@@ -268,6 +268,7 @@ select:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Grid Frequency"
     address: 285
     value_type: U_WORD
@@ -280,6 +281,7 @@ select:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Charging Signal"
     address: 242
     value_type: U_WORD
@@ -295,6 +297,7 @@ switch:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Force Off Grid"
     id: switch_off_grid
     register_type: holding
@@ -306,6 +309,7 @@ switch:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "Generator Grid Side"
     register_type: holding
     address: 280
@@ -317,6 +321,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     id: grid_voltage_protection_high
     name: "Grid voltage protection - high"
     unit_of_measurement: "V"
@@ -335,6 +340,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     id: grid_voltage_protection_low
     name: "Grid voltage protection - low"
     unit_of_measurement: "V"
@@ -353,6 +359,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     id: grid_requency_protection_high
     name: "Grid Frequency Protection - high"
     unit_of_measurement: "Hz"
@@ -371,6 +378,7 @@ number:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     id: grid_requency_protection_low
     name: "Grid Frequency Protection - low"
     unit_of_measurement: "Hz"

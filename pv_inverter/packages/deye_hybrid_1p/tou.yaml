@@ -94,6 +94,7 @@ switch:
     address: 248
     bitmask: 1
     icon: "mdi:toggle-switch"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -104,6 +105,7 @@ switch:
     address: 274
     bitmask: 1
     icon: "mdi:battery-plus"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -114,6 +116,7 @@ switch:
     address: 275
     bitmask: 1
     icon: "mdi:battery-plus"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -124,6 +127,7 @@ switch:
     address: 276
     bitmask: 1
     icon: "mdi:battery-plus"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -134,6 +138,7 @@ switch:
     address: 277
     bitmask: 1
     icon: "mdi:battery-plus"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -144,6 +149,7 @@ switch:
     address: 278
     bitmask: 1
     icon: "mdi:battery-plus"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -154,6 +160,7 @@ switch:
     address: 279
     bitmask: 1
     icon: "mdi:battery-plus"
+    skip_updates: ${skip_updates_config}
 
   - platform: template
     name: "Time of Use All Charge Enable"
@@ -203,6 +210,7 @@ number:
     min_value: 0
     max_value: 2359
     internal: true
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -215,6 +223,7 @@ number:
     min_value: 0
     max_value: 2359
     internal: true
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -227,6 +236,7 @@ number:
     min_value: 0
     max_value: 2359
     internal: true
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -239,6 +249,7 @@ number:
     min_value: 0
     max_value: 2359
     internal: true
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -251,6 +262,7 @@ number:
     min_value: 0
     max_value: 2359
     internal: true
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -263,6 +275,7 @@ number:
     min_value: 0
     max_value: 2359
     internal: true
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -280,6 +293,7 @@ number:
     step: 0.01
     mode: box
     icon: "mdi:sun-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -297,6 +311,7 @@ number:
     step: 0.01
     mode: box
     icon: "mdi:sun-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -314,6 +329,7 @@ number:
     step: 0.01
     mode: box
     icon: "mdi:sun-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -331,6 +347,7 @@ number:
     step: 0.01
     mode: box
     icon: "mdi:sun-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -348,6 +365,7 @@ number:
     step: 0.01
     mode: box
     icon: "mdi:sun-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -365,6 +383,7 @@ number:
     step: 0.01
     mode: box
     icon: "mdi:sun-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -377,6 +396,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:power-plug"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -389,6 +409,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:power-plug"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -401,6 +422,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:power-plug"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -413,6 +435,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:power-plug"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -425,6 +448,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:power-plug"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -437,6 +461,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:power-plug"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -451,6 +476,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:battery-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -465,6 +491,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:battery-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -479,6 +506,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:battery-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -493,6 +521,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:battery-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -507,6 +536,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:battery-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -521,6 +551,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:battery-clock"
+    skip_updates: ${skip_updates_config}
 
   - platform: template
     mode: box

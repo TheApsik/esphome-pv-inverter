@@ -225,6 +225,7 @@ switch:
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
+    skip_updates: ${skip_updates_config}
     name: "MPPT Multi-point Scanning"
     register_type: holding
     address: 341

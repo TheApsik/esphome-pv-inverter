@@ -10,6 +10,7 @@ select:
     optionsmap:
       "Battery First": 0
       "Load First": 1
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -23,6 +24,7 @@ select:
       "Selling First": 0
       "Zero Export To Load": 1
       "Zero Export To CT": 2
+    skip_updates: ${skip_updates_config}
 
 binary_sensor:
   - platform: template
@@ -41,6 +43,7 @@ switch:
     bitmask: 1
     entity_category: config
     icon: "mdi:toggle-switch"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -50,6 +53,7 @@ switch:
     address: 280
     bitmask: 0
     icon: "mdi:transmission-tower"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -59,6 +63,7 @@ switch:
     address: 280
     bitmask: 4
     icon: "mdi:transmission-tower"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -68,6 +73,7 @@ switch:
     address: 280
     bitmask: 8
     icon: "mdi:transmission-tower"
+    skip_updates: ${skip_updates_config}
 
 number:
   - platform: modbus_controller
@@ -83,6 +89,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:cash-multiple"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -97,6 +104,7 @@ number:
     value_type: U_WORD
     mode: box
     icon: "mdi:solar-power"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -112,6 +120,7 @@ number:
     step: 1
     mode: box
     icon: "mdi:transmission-tower-import"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -127,6 +136,7 @@ number:
     step: 1
     mode: box
     icon: "mdi:generator-stationary"
+    skip_updates: ${skip_updates_config}
 
   - platform: modbus_controller
     use_write_multiple: true
@@ -142,3 +152,4 @@ number:
     step: 1
     mode: box
     icon: "mdi:transmission-tower"
+    skip_updates: ${skip_updates_config}

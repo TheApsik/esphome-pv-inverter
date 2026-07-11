@@ -24,7 +24,7 @@ substitutions:
   default_system_work_mode: "Zero Export To Load" # "Selling First", "Zero Export To Load", "Zero Export To CT"
   default_solar_sell: "on" # "on", "off"
   default_force_off_grid: "off" # "on", "off"
-
+  
 packages:
   init: !include packages/init.yaml
   battery: !include packages/deye_hybrid_3p/battery.yaml
@@ -43,17 +43,47 @@ script:
     then:
       - logger.log:
           level: INFO
-          format: "Setting safe Modbus register values"
-      - number.set:
-          id: maximum_battery_charge_current
-          value: ${default_maximum_battery_charge_current}
-      - number.set:
-          id: max_sell_power
-          value: ${default_max_sell_power}
-      - select.set:
-          id: system_work_mode
-          option: ${default_system_work_mode}
-      - switch.turn_${default_solar_sell}:
-          id: switch_solar_sell
-      - switch.turn_${default_force_off_grid}:
-          id: switch_off_grid
+          format: "Checking and setting safe Modbus register values"
+
+      - if:
+          condition:
+            lambda: |-
+              return id(maximum_battery_charge_current).state != ${default_maximum_battery_charge_current};
+          then:
+            - number.set:
+                id: maximum_battery_charge_current
+                value: ${default_maximum_battery_charge_current}
+
+      - if:
+          condition:
+            lambda: |-
+              return id(max_sell_power).state != ${default_max_sell_power};
+          then:
+            - number.set:
+                id: max_sell_power
+                value: ${default_max_sell_power}
+
+      - if:
+          condition:
+            lambda: |-
+              return id(system_work_mode).current_option() != "${default_system_work_mode}";
+          then:
+            - select.set:
+                id: system_work_mode
+                option: ${default_system_work_mode}
+
+      - if:
+          condition:
+            lambda: |-
+              return id(switch_solar_sell).state != ${"true" if default_solar_sell == "on" else "false"};
+          then:
+            - switch.turn_${default_solar_sell}:
+                id: switch_solar_sell
+
+      - if:
+          condition:
+            lambda: |-
+              return id(switch_off_grid).state != ${"true" if default_force_off_grid == "on" else "false"};
+          then:
+            - switch.turn_${default_force_off_grid}:
+                id: switch_off_grid

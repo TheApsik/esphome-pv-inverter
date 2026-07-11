@@ -13,7 +13,9 @@
 # limitations under the License.
 
 substitutions:
-  update_interval: 5s
+  update_interval: 6s
+  update_interval_static: 24h
+  skip_updates_config: 3
 
 esphome:
   name: "${name}"
@@ -29,6 +31,8 @@ logger:
 api:
   encryption:
     key: ${api_key}
+
+  reboot_timeout: 5min
   on_client_disconnected:
     - delay: ${safe_mode_delay}
     - if:
@@ -64,8 +68,20 @@ modbus_controller:
     modbus_id: modbus_1
     setup_priority: -100
     update_interval: ${update_interval}
+    command_throttle: 70ms
+    offline_skip_updates: 3
+    allow_duplicate_commands: false
+  
+  - id: ${modbus_controller_id}_static
+    address: ${modbus_inverter_address}
+    modbus_id: modbus_1
+    setup_priority: -100
+    update_interval: ${update_interval_static}
     command_throttle: 60ms
-    offline_skip_updates: 5
+    offline_skip_updates: 0
+    max_cmd_retries: 10
+    allow_duplicate_commands: false
+
 
 debug:
   update_interval: 60s
