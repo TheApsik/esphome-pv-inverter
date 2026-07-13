@@ -5,3 +5,34 @@ substitutions:
 packages:
     network: !include ${network}.yaml
 
+number:
+  - platform: template
+    name: "Reconnection attempts"
+    id: reconnection_attempts
+    optimistic: true
+    min_value: 0
+    max_value: 1000000
+    step: 1
+    initial_value: 0
+
+  - platform: template
+    name: "Failed reconnection attempts"
+    id: failed_reconnection_attempts
+    optimistic: true
+    min_value: 0
+    max_value: 1000000
+    step: 1
+    initial_value: 0
+
+script:
+  - id: reconnection_attempt
+    mode: queued
+    then:
+        - number.increment: reconnection_attempts
+
+  - id: fail_reconnection_attempt
+    mode: queued
+    then:
+        - number.increment: failed_reconnection_attempts
+
+

@@ -1,0 +1,18 @@
+ethernet:
+    enable_on_boot: false
+    on_connect: 
+        then:
+        - script.stop: ethernet_recovery
+        - delay: 3s
+        - component.update: ${modbus_controller_id}_static
+        - component.update: ${modbus_controller_id}
+        - component.update: reconnection_attempts
+        - component.update: failed_reconnection_attempts
+        - light.turn_on:
+                id: network_led_switch
+                effect: None
+    on_disconnect: 
+        then:
+        - script.execute: reconnection_attempt
+        - script.execute: ethernet_recovery
+        

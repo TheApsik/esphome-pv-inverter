@@ -13,7 +13,7 @@
 # limitations under the License.
 
 substitutions:
-  update_interval: 6s
+  update_interval: 5s
   update_interval_static: 24h
   skip_updates_config: 3
 
@@ -32,7 +32,7 @@ api:
   encryption:
     key: ${api_key}
 
-  reboot_timeout: 5min
+  reboot_timeout: 2h
   on_client_disconnected:
     - delay: ${safe_mode_delay}
     - if:

@@ -2,8 +2,70 @@ substitutions:
     ethernet_type: "LAN8720" #supported LAN8720
 
 packages:
+    ethernet_init: !include ethernet_init.yaml
     ethernet_modem: !include lan_modems/${ethernet_type}.yaml
     ip_mode: !include ${"null" if ip_mode == "dhcp" else "static_ip_vars"}.yaml
     
 ethernet:
     !include ${"null" if ip_mode == "dhcp" else "static_ip"}.yaml
+
+script:
+  - id: ethernet_recovery
+    mode: restart
+    then:
+        - repeat:
+            count: 100
+            then:
+                - light.turn_on:
+                        id: network_led_switch
+                        effect: pulse
+                - delay: 3min
+                - ethernet.disable:
+                - script.execute: fail_reconnection_attempt
+                - light.turn_on:
+                        id: network_led_switch
+                        effect: blink
+                - delay: 5s
+                - light.turn_on:
+                    id: network_led_switch
+                    effect: pulse
+                - ethernet.enable:
+                - delay: 10s
+
+
+light:
+  - platform: monochromatic
+    output: network_led_output
+    id: network_led_switch
+    effects:
+        - pulse:
+            name: pulse
+            transition_length: 0.2s
+            update_interval: 0.2s
+        - pulse:
+            name: blink
+            transition_length: 0s
+            update_interval: 0.1s
+
+esphome:
+    on_boot:
+        priority: -100
+        then:
+        - light.turn_on:
+            id: network_led_switch
+            effect: blink
+
+        - delay: 3s
+        - light.turn_off:
+            id: network_led_switch
+
+        - ethernet.enable:
+
+        - light.turn_on:
+            id: network_led_switch
+            effect: pulse
+
+output:
+  - platform: ledc
+    pin: GPIO2
+    id: network_led_output
