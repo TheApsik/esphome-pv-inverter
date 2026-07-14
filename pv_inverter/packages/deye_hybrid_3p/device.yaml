@@ -393,9 +393,8 @@ text_sensor:
     icon: "mdi:chip"
     entity_category: diagnostic
     lambda: |-
-      uint16_t value = modbus::helpers::word_from_hex_str(x, 0);
+      uint16_t value = modbus_controller::word_from_hex_str(x, 0);
       switch (value) {
-        case 0x0000: return std::string("Unknown");
         case 0x0002:
         case 0x0200: return std::string("String Inverter");
         case 0x0003:
@@ -403,13 +402,14 @@ text_sensor:
         case 0x0004:
         case 0x0400: return std::string("Microinverter");
         case 0x0005:
-        case 0x0500: return std::string("LV 3-Phase Hybrid Inverter");
+        case 0x0500: return std::string("LV 3-Phase Hybrid Inverter ("+ x + ')');
         case 0x0006: return std::string("HV 3-Phase Hybrid Inverter");
         case 0x0007:
         case 0x0600: return std::string("HV 3-Phase Inverter 6-15kW");
         case 0x0008:
         case 0x0601: return std::string("HV 3-Phase Inverter 20-50kW");
-        default: return std::string("Unknown");
+        case 0x0000:
+        default: return std::string("Unknown (" + x + ')');
       }
 
   - platform: modbus_controller

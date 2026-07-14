@@ -10,3 +10,11 @@ wifi:
     ap:
         ssid: "${friendly_name} Fallback Hotspot"
         password: ${fallback_password}
+
+    enable_on_boot: false
+    on_connect: 
+        then:
+        - script.execute: onconnect_procedure
+    on_disconnect: 
+        then:
+        - script.execute: recovery_procedure

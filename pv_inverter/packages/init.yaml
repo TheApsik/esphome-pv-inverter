@@ -34,13 +34,13 @@ api:
 
   reboot_timeout: 2h
   on_client_disconnected:
-    - delay: ${safe_mode_delay}
+    - delay: ${broke_connection_mode_delay}
     - if:
         condition:
           not: api.connected
         then:
           - logger.log: "Lost connection to HomeAssistant API - Activating safe mode"
-          - script.execute: set_safe_modbus_registers
+          - script.execute: network_broken
 
   on_client_connected:
     - logger.log: "Connection to HomeAssistant API restored"
@@ -77,11 +77,18 @@ modbus_controller:
     modbus_id: modbus_1
     setup_priority: -100
     update_interval: ${update_interval_static}
-    command_throttle: 60ms
+    command_throttle: 80ms
     offline_skip_updates: 0
     max_cmd_retries: 10
     allow_duplicate_commands: false
 
+button:
+  - platform: restart
+    name: Reset Controller
+    id: reset_button
+  
+  - platform: safe_mode
+    name: Controller Update Mode
 
 debug:
   update_interval: 60s

@@ -32,7 +32,7 @@
 
 | Parameter                                 | Description                                         | Default                  | Required | Supported Inverters |
 |-------------------------------------------|-----------------------------------------------------|--------------------------|----------|---------------------|
-| `safe_mode_delay`                         | Delay before activating safe mode when disconnected | `600s`                   | No       | All (1P/3P)         |
+| `broke_connection_mode_delay`                         | Delay before activating safe mode when disconnected | `600s`                   | No       | All (1P/3P)         |
 | `default_maximum_battery_charge_current`  | Maximum battery charge current in safe mode         | depends on inverter type | No       | All (1P/3P)         |
 | `default_max_sell_power`                  | Maximum power export in safe mode                   | depends on inverter type | No       | All (1P/3P)         |
 | `default_system_work_mode`                | System work mode in safe mode                       | `"Zero Export To Load"`  | No       | All (1P/3P)         |
