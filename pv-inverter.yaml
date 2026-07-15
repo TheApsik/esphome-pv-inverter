@@ -16,7 +16,7 @@ substitutions:
   modbus_inverter_address: "0x01" # Default Modbus address, should be changed to match inverter settings
 
   # Safe Mode parameters for supported inverters
-  # inverter_model: "SUN-12K-SG05LP3-EU-SM2"
+  inverter_model: "SUN-12K-SG05LP3-EU-SM2"
   broke_connection_mode_delay: 600s # Time after which transition to safe mode and setting default operating parameters will occur
   # default_maximum_battery_charge_current: "140" # Amps
   # default_max_sell_power: "12000" # Watts. Adjust to your inverter
@@ -28,10 +28,11 @@ substitutions:
 
 packages:
   controller:
-    url: https://github.com/Lewa-Reka/esphome-deye-inverter
+    url: https://github.com/TheApsik/esphome-pv-inverter
+    ref: general-recovery
     refresh: 12h
     files:
-      validate.yaml
+      validation.yaml
 
 # Set appropriately if using a different board. https://esphome.io/components/#supported-microcontrollers
 esp32:
@@ -44,7 +45,7 @@ uart:
   tx_pin: GPIO04
   rx_pin: GPIO36
 
-modbus:
+# modbus:
 #  flow_control_pin: GPIO32 # Uncomment and set appropriate pin if your TTL converter requires it
 
 #logger:

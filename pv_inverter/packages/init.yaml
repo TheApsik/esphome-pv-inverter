@@ -16,6 +16,7 @@ substitutions:
   update_interval: 5s
   update_interval_static: 24h
   skip_updates_config: 3
+  api_key: !secret pv_inverter_api_key
 
 esphome:
   name: "${name}"

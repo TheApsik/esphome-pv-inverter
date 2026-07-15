@@ -107,6 +107,7 @@ script:
     mode: single
     then:
         - component.update: ${modbus_controller_id}_static
+        - delay: 2s
         - component.update: ${modbus_controller_id}
         - component.update: reconnection_attempts
         - component.update: failed_reconnection_attempts
