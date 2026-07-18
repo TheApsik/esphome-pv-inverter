@@ -33,7 +33,7 @@ esphome:
             id: network_led_switch
             effect: blink_network_disabled
 
-        - delay: 2s
+        - delay: 1s
         - light.turn_off:
             id: network_led_switch
 
@@ -107,7 +107,6 @@ script:
     mode: single
     then:
         - component.update: ${modbus_controller_id}_static
-        - delay: 2s
         - component.update: ${modbus_controller_id}
         - component.update: reconnection_attempts
         - component.update: failed_reconnection_attempts
@@ -118,7 +117,7 @@ script:
       - script.stop: recovery_procedure
       - script.stop: network_recovery
       - delay: 2s
-      - script.wait: components_update
+      - script.execute: components_update
       - light.turn_on:
               id: network_led_switch
               effect: None

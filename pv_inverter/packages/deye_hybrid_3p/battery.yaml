@@ -275,6 +275,7 @@ sensor:
     name: "Battery BMS Other Symbol"
     register_type: holding
     address: 222
+    unit_of_measurement: " "
     accuracy_decimals: 0
     value_type: U_WORD
     icon: "mdi:battery-unknown"

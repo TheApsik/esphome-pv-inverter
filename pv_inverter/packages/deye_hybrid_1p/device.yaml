@@ -17,7 +17,7 @@ sensor:
     name: "Device Modbus Address"
     register_type: holding
     address: 1
-    unit_of_measurement: ""
+    unit_of_measurement: " "
     accuracy_decimals: 0
     value_type: U_WORD
     icon: "mdi:identifier"
@@ -43,7 +43,7 @@ sensor:
     name: Device MPPTs
     register_type: holding
     address: 18
-    unit_of_measurement: ""
+    unit_of_measurement: " "
     accuracy_decimals: 0
     value_type: U_WORD
     icon: mdi:solar-panel
@@ -64,7 +64,7 @@ sensor:
     name: Device Phases
     register_type: holding
     address: 18
-    unit_of_measurement: ""
+    unit_of_measurement: " "
     accuracy_decimals: 0
     value_type: U_WORD
     icon: mdi:transmission-tower

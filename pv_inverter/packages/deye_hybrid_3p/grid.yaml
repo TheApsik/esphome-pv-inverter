@@ -385,6 +385,7 @@ sensor:
     name: "Grid Max Voltage Phase"
     id: grid_max_voltage_phase
     icon: "mdi:numeric"
+    unit_of_measurement: " "
     accuracy_decimals: 0
     update_interval: never
     lambda: |-
@@ -433,6 +434,7 @@ sensor:
     name: "Grid Min Voltage Phase"
     id: grid_min_voltage_phase
     icon: "mdi:numeric"
+    unit_of_measurement: " "
     accuracy_decimals: 0
     update_interval: never
     lambda: |-

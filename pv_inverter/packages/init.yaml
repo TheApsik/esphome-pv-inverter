@@ -13,7 +13,7 @@
 # limitations under the License.
 
 substitutions:
-  update_interval: 5s
+  update_interval: 3s
   update_interval_static: 24h
   skip_updates_config: 3
   api_key: !secret pv_inverter_api_key
@@ -24,7 +24,7 @@ esphome:
   comment: "${device_description} by Lewa-Reka https://github.com/Lewa-Reka/esphome-deye-inverter"
   project:
     name: "lewa-reka.deye-inverter"
-    version: "0.13.0"
+    version: dev-1.0.0
 
 logger:
   level: WARN
@@ -52,7 +52,7 @@ ota:
     password: ${ota_password}
 
 packages:
-  lacznosc_wifi: !include network/network.yaml
+  network: !include network/network.yaml
 
 uart:
   id: modbus_uart
